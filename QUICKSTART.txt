@@ -1,0 +1,91 @@
+🦞 Twitter Poster 发推工具包
+================================
+
+✅ 已完成！包含以下文件：
+
+📁 文件结构
+-----------
+twitter-poster/
+├── twitter_poster.py          # 主程序 (命令行工具)
+├── mcp_server.py              # MCP 服务器版本
+├── install.sh                 # 一键安装脚本
+├── README.md                  # 完整文档
+├── EXAMPLES.md                # 使用示例
+└── claude_desktop_config.json # Claude Desktop 配置
+
+🚀 快速开始
+-----------
+
+1️⃣ 安装
+   cd tools/twitter-poster
+   bash install.sh
+   
+   或者手动：
+   pip3 install httpx playwright
+   playwright install chromium
+
+2️⃣ 配置 RapidAPI Key
+   python3 twitter_poster.py config --rapidapi-key YOUR_KEY
+
+3️⃣ 发推测试
+   python3 twitter_poster.py post "Hello World! 🦞"
+
+📋 命令列表
+-----------
+配置管理:
+  config --rapidapi-key XXX    配置 RapidAPI Key
+  show-config                   显示当前配置
+
+发帖:
+  post "内容"                   发一条推文
+  post "内容" --method browser  使用浏览器模式
+  file post.txt                 从文件发推
+  thread *.txt --delay 5        发布推文串
+
+其他:
+  log                           查看操作日志
+
+🔗 后端选择
+-----------
+• RapidAPI:  稳定，需 Key，100-500 请求/月免费
+• Browser:   模拟浏览器，需 Cookies，无限制但易封号
+
+🛠️ MCP 集成
+-----------
+1. 复制 claude_desktop_config.json 到 Claude Desktop
+2. 修改路径指向 mcp_server.py
+3. 重启 Claude Desktop
+4. 使用自然语言发推：
+   "帮我发一条推文说 Hello World"
+
+📦 Python API
+-------------
+from twitter_poster import TwitterPoster
+import asyncio
+
+async def main():
+    poster = TwitterPoster()
+    
+    # 单条
+    result = await poster.post("Hello!")
+    
+    # 批量
+    tweets = ["推文1", "推文2", "推文3"]
+    results = await poster.post_thread(tweets)
+
+asyncio.run(main())
+
+⚠️ 注意事项
+-----------
+• RapidAPI 免费额度 100-500 请求/月
+• 建议发帖间隔 5-10 秒
+• 推文长度限制 280 字符
+• Browser 模式需要定期更新 Cookies
+
+下一步?
+-------
+1. 获取 RapidAPI Key
+2. 运行配置命令
+3. 测试发帖
+
+需要我帮你获取 RapidAPI Key 或配置吗？🦞

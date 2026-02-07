@@ -1,0 +1,115 @@
+🦞 Twitter Poster - 完整工具包 v1.0
+====================================
+
+📦 包含文件 (10 个)
+------------------
+核心程序:
+  • twitter_poster.py (12KB)      - 主程序，支持 RapidAPI + Browser
+  • twitter_stealth.py (14KB)     - 增强反检测版
+  • mcp_server.py (6.2KB)         - MCP 服务器版本
+  • playwright_demo.py (14KB)     - Playwright 完整演示
+
+脚本:
+  • install.sh (1.4KB)            - 一键安装
+  • post_with_fallback.sh (2.2KB) - 多方案自动切换
+
+文档:
+  • README.md (3.5KB)             - 快速开始
+  • PLAYWRIGHT_RESEARCH.md (14KB) - Playwright 深度研究
+  • TROUBLESHOOTING.md (5.1KB)    - 问题排查指南
+  • EXAMPLES.md (1.2KB)           - 代码示例
+  • QUICKSTART.txt (2.3KB)        - 快速参考
+
+🚀 快速开始
+-----------
+
+1. 安装依赖
+   pip3 install httpx playwright
+   playwright install chromium
+
+2. 配置 RapidAPI（推荐）
+   python3 twitter_poster.py config --rapidapi-key YOUR_KEY
+
+3. 测试发帖
+   python3 twitter_poster.py post "Hello World! 🦞"
+
+🎯 方案对比
+-----------
+
+| 方案 | 稳定性 | 难度 | 成本 | 推荐 |
+|------|--------|------|------|------|
+| RapidAPI | ⭐⭐⭐⭐⭐ | 简单 | 免费/付费 | ✅ 首选 |
+| Stealth | ⭐⭐⭐ | 复杂 | 免费 | 备选 |
+| Twitter API | ⭐⭐⭐⭐⭐ | 中等 | $100/月 | 企业 |
+| 第三方服务 | ⭐⭐⭐⭐ | 简单 | 付费 | 备选 |
+
+⚠️  重要提示
+-----------
+
+如果 Browser 模式被检测，立即切换到 RapidAPI！
+
+Twitter 反爬虫技术不断升级，Browser 模拟越来越不可靠。
+
+RapidAPI 是目前最稳定的方案：
+- 不会被 Twitter 检测
+- 不会被封号
+- 免费额度 100-500 请求/月
+
+🔧 故障排除
+-----------
+
+问题 1: "Something went wrong"
+→ 使用 twitter_stealth.py 或切换到 RapidAPI
+
+问题 2: "Account suspended"
+→ 降低频率，等待 24 小时，使用 RapidAPI
+
+问题 3: "Failed to post"
+→ 检查 Cookies，运行 post_with_fallback.sh
+
+详细排查: cat TROUBLESHOOTING.md
+
+📚 学习路径
+-----------
+
+1. 新手: README.md → QUICKSTART.txt → 运行示例
+2. 进阶: PLAYWRIGHT_RESEARCH.md → twitter_stealth.py
+3. 排查: TROUBLESHOOTING.md → 检查清单
+
+🔗 相关链接
+-----------
+
+• RapidAPI: https://rapidapi.com
+• Playwright: https://playwright.dev
+• Twitter API: https://developer.twitter.com
+
+🛠️ 集成 MCP
+-----------
+
+配置 Claude Desktop:
+1. 复制 claude_desktop_config.json
+2. 修改路径指向 mcp_server.py
+3. 重启 Claude Desktop
+
+然后可以直接说：
+  "帮我发一条推文说 Hello World"
+
+📝 更新日志
+-----------
+
+v1.0 (2024-02-07)
+- ✅ 基础发帖功能
+- ✅ RapidAPI 支持
+- ✅ Browser 模式
+- ✅ Stealth 反检测
+- ✅ MCP 服务器
+- ✅ 完整文档
+
+下一步?
+--------
+
+1. 获取 RapidAPI Key
+2. 运行测试
+3. 根据需求选择方案
+
+需要帮助？查看 TROUBLESHOOTING.md 🦞

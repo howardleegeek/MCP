@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Twitter Poster 🦞</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <h1>🦞 Twitter Poster</h1>
+      <span class="version">v1.0</span>
+    </header>
+
+    <!-- Status -->
+    <div id="status-bar" class="status-bar">
+      <span id="status-text">就绪</span>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="post">发推</button>
+      <button class="tab-btn" data-tab="thread">推文串</button>
+      <button class="tab-btn" data-tab="config">配置</button>
+    </div>
+
+    <!-- Post Tab -->
+    <div id="post-tab" class="tab-content active">
+      <div class="form-group">
+        <label>推文内容</label>
+        <textarea id="tweet-text" placeholder="输入推文内容..." maxlength="280"></textarea>
+        <div class="char-count">
+          <span id="char-count">0</span> / 280
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>发帖方式</label>
+        <select id="post-method">
+          <option value="rapidapi">RapidAPI (推荐)</option>
+          <option value="browser">Browser (当前页面)</option>
+        </select>
+      </div>
+
+      <div class="form-group" id="reply-group" style="display: none;">
+        <label>回复到 (Tweet ID)</label>
+        <input type="text" id="reply-to" placeholder="可选：回复的推文ID">
+      </div>
+
+      <button id="btn-post" class="btn-primary">
+        <span class="btn-text">发布推文</span>
+        <span class="spinner" style="display: none;">⏳</span>
+      </button>
+
+      <div class="quick-actions">
+        <button class="btn-small" id="btn-add-emoji">😀 表情</button>
+        <button class="btn-small" id="btn-add-hashtag"># 话题</button>
+        <button class="btn-small" id="btn-schedule">⏰ 定时</button>
+      </div>
+    </div>
+
+    <!-- Thread Tab -->
+    <div id="thread-tab" class="tab-content">
+      <div class="form-group">
+        <label>推文串 (每行一条)</label>
+        <textarea id="thread-text" placeholder="推文 1&#10;推文 2&#10;推文 3" rows="6"></textarea>
+        <div class="thread-count">
+          <span id="thread-count">0</span> 条推文
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>间隔时间 (秒)</label>
+        <input type="number" id="thread-delay" value="10" min="5" max="300">
+      </div>
+
+      <button id="btn-post-thread" class="btn-primary">
+        <span class="btn-text">发布推文串</span>
+        <span class="spinner" style="display: none;">⏳</span>
+      </button>
+    </div>
+
+    <!-- Config Tab -->
+    <div id="config-tab" class="tab-content">
+      <div class="form-group">
+        <label>RapidAPI Key</label>
+        <input type="password" id="rapidapi-key" placeholder="输入你的 RapidAPI Key">
+        <small>获取: rapidapi.com → Twitter API</small>
+      </div>
+
+      <div class="form-group">
+        <label>RapidAPI Host</label>
+        <input type="text" id="rapidapi-host" value="twitter-api45.p.rapidapi.com">
+      </div>
+
+      <button id="btn-save-config" class="btn-secondary">保存配置</button>
+
+      <div class="config-status" id="config-status"></div>
+
+      <hr>
+
+      <div class="info-section">
+        <h4>📊 使用统计</h4>
+        <div class="stats">
+          <div class="stat-item">
+            <span class="stat-label">今日发帖:</span>
+            <span id="stat-today" class="stat-value">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">总计发帖:</span>
+            <span id="stat-total" class="stat-value">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">上次发帖:</span>
+            <span id="stat-last" class="stat-value">-</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="btn-clear-data" class="btn-danger">清除所有数据</button>
+    </div>
+
+    <!-- Result -->
+    <div id="result-area" class="result-area" style="display: none;">
+      <div id="result-message"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <span>Made with 🦞 by ClawGlasses</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

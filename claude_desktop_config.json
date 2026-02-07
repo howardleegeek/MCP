@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "twitter-poster": {
+      "command": "python3",
+      "args": [
+        "/path/to/twitter-poster/mcp_server.py"
+      ],
+      "env": {
+        "HOME": ""
+      },
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}

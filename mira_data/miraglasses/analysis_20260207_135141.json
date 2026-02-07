@@ -1,0 +1,27 @@
+{
+  "username": "miraglasses",
+  "analyzed_at": "2026-02-07T13:51:39.811358",
+  "profile": {
+    "username": "miraglasses",
+    "display_name": "miraglasses",
+    "bio": "",
+    "location": "",
+    "website": "",
+    "followers_count": 0,
+    "following_count": 0,
+    "tweets_count": 0,
+    "joined_date": "",
+    "verified": false,
+    "profile_image": "",
+    "banner_image": ""
+  },
+  "tweets": [],
+  "analysis": {
+    "account_type": "unknown",
+    "activity_level": "low",
+    "content_categories": [],
+    "best_performing": null,
+    "posting_pattern": {},
+    "engagement_rate": 0.0
+  }
+}

@@ -1,0 +1,18 @@
+#!/bin/bash
+# 优化后的 requirements.txt
+# Twitter Poster 完整依赖
+
+# HTTP 客户端
+httpx>=0.24.0
+
+# 浏览器自动化
+playwright>=1.40.0
+
+# 可选：增强反检测
+playwright-stealth>=1.0.0
+
+# 开发依赖（可选）
+# pytest>=7.4.0
+# pytest-asyncio>=0.21.0
+# black>=23.0.0
+# mypy>=1.5.0
