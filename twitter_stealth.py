@@ -5,6 +5,7 @@ Twitter 增强反检测版
 """
 
 import asyncio
+import os
 import json
 import random
 from pathlib import Path
@@ -21,6 +22,8 @@ class TwitterStealthPoster:
         self.page = None
     
     async def __aenter__(self):
+        if os.environ.get("CODEX_NO_POPUP", "1") == "1":
+            raise RuntimeError("Stealth browser mode disabled (CODEX_NO_POPUP=1). Use CDP/API modes to avoid pop-up windows.")
         self.playwright = await async_playwright().start()
         
         # 启动参数 - 关键！

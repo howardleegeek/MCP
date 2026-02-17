@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Local virtualenv
+venv/
+.venv/
+
+# OS/editor noise
+.DS_Store
+
+# Local logs/artifacts
+*.log
+

@@ -13,9 +13,15 @@ if [ -z "$TWEET_TEXT" ]; then
     exit 1
 fi
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PY="$SCRIPT_DIR/venv/bin/python"
+if [ ! -x "$PY" ]; then
+  PY="python3"
+fi
+
 # 方案 1: RapidAPI（推荐，最稳定）
 echo "🔄 尝试方案 1: RapidAPI..."
-python3 -c "
+$PY -c "
 import asyncio
 import sys
 sys.path.insert(0, '.')
@@ -46,7 +52,7 @@ echo "🔄 方案 1 失败，尝试方案 2..."
 
 # 方案 2: Browser + Stealth 模式
 echo "🔄 尝试方案 2: Browser + Stealth..."
-python3 -c "
+$PY -c "
 import asyncio
 import sys
 sys.path.insert(0, '.')

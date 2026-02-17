@@ -7,6 +7,7 @@ Twitter 隐身发帖模块
 """
 
 import asyncio
+import os
 import json
 import random
 from pathlib import Path
@@ -65,6 +66,8 @@ class TwitterStealthPoster:
     
     async def _start(self) -> None:
         """启动浏览器"""
+        if os.environ.get("CODEX_NO_POPUP", "1") == "1":
+            raise ConfigurationError("Stealth browser mode disabled (CODEX_NO_POPUP=1). Use CDP/API modes to avoid pop-up windows.")
         self.playwright = await async_playwright().start()
         
         # 启动参数 - 关键！

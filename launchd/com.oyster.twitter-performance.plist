@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+Purpose: Content performance analysis
+Frequency: Daily at 14:00 UTC (22:00 Beijing Time)
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.oyster.twitter-performance</string>
+    <key>UserName</key>
+    <string>howardlee</string>
+    <key>WorkingDirectory</key>
+    <string>/Users/howardlee/twitter-poster</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/howardlee/twitter-poster/venv/bin/python</string>
+        <string>marketing_analyzer.py</string>
+        <string>--action</string>
+        <string>performance</string>
+        <string>--account</string>
+        <string>@ClawGlasses</string>
+        <string>--cdp-endpoint</string>
+        <string>http://127.0.0.1:9222</string>
+    </array>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>HOME</key>
+        <string>/Users/howardlee</string>
+        <key>PATH</key>
+        <string>/usr/local/bin:/usr/bin:/bin:/Users/howardlee/twitter-poster/venv/bin</string>
+        <key>TWITTER_POSTER_AGENT_FALLBACK</key>
+        <string>1</string>
+        <key>ZAI_API_KEY</key>
+        <string>__ZAI_API_KEY__</string>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/Users/howardlee/.twitter-poster/logs/twitter-performance.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/howardlee/.twitter-poster/logs/twitter-performance.err</string>
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>14</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+    <key>RunAtLoad</key>
+    <false/>
+    <key>KeepAlive</key>
+    <false/>
+</dict>
+</plist>
